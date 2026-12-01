@@ -71,6 +71,7 @@ description: 进入计划模式（分片完整档）：建分片计划、零售�
    - 执行 `node ~/.agents/skills/plan-start/scripts/plan-build.mjs ./.planning/<需求>` 重建 html（pi 侧等价命令 `/plan-build`）；用户使用浏览器原生刷新查看最新构建结果，最近变更的讨论点会高亮。
 7. **计划视图默认用 Orca 浏览器打开**：会话处于 Orca 工作区时（存在 `ORCA_TERMINAL_HANDLE`、`ORCA_WORKTREE_ID`，`orca-cli-safe status --json` 为 app.running=true、runtime.state=ready），构建后默认用 Orca 内嵌浏览器打开或复核，不使用系统默认浏览器。操作顺序：先 `orca-cli-safe tab list --worktree all --json` 全量查现有标签（不带 `--worktree` 只列当前 worktree，会漏看其它工作区已打开的标签），命中目标 URL 时用该行 `browserPageId` 以 `--page` 复用并 `tab switch --page` 置前台，禁止 `tab create`；未命中才 `tab create --json`，再 `goto --page <browserPageId> --url file://<绝对路径> --json`（非 ASCII 路径先 URL 编码），同一需求已有标签时优先切换。非 Orca 环境用 `open` / `xdg-open`。详见 `~/.pi/agent/docs/orca-browser-guide.md`。
 8. **组件复用防重复造轮子**：当前项目存在项目级组件使用规范 skill 时（现已知：wm-ai → `~/.agents/skills/wm-ai-components/SKILL.md`），建计划初版和实施涉及页面/组件的批次前，必须先完整读取该 skill，按其「组件选型流程」与「重复组件裁决表」写明组件选型：优先复用、扩展既有全局组件，禁止新建功能重复的组件；确无匹配才新建并在计划中写明理由与归属层；新组件落地或组件职责/迁移状态变化时，同批次同步更新该 skill 清单。
+9. **Arco Design Vue 使用规范**：当前项目使用 `@arco-design/web-vue` 时（U课AI wm-ai、wm-ai-stu，U课评 wm-help-admin-web），建计划初版和实施涉及 Arco 组件的批次前，必须先完整读取 `~/.agents/skills/arco-vue-usage/SKILL.md`：直接使用 `a-xxx` 组件及其内置 props/事件/slots/校验，禁止另写平行逻辑；表单一律用 `a-form` + 自带 `rules` 校验；有具体要求的组件先按该 skill 读官方文档 API 章节核实 props 与事件，禁止凭记忆猜 API。
 
 ## 三、协作范围与责任边界
 
