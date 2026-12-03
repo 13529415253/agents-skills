@@ -5,6 +5,7 @@
 !/common-guide/
 !/dev-self-check/
 !/wm-ai-components/
+!/arco-vue-usage/
 
 # 噪音文件
 .DS_Store
