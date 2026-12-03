@@ -15,7 +15,7 @@ description: U课AI、U课评前端需求开发完成后的通用自检与提测
 
 ## 一、确定检查范围
 
-先读取 `references/frontend.md`，再按产品选择章节：
+本清单与全局开发准则并行生效：先完整读取 `~/.agents/skills/common-guide/SKILL.md`（重点：第 10 条 Bug 同类点排查与复测数据保留、第 11 条 Git 管控、第 14 条提测前验证与构建盲区门禁、第 20 条前端交互规范），再读取 `references/frontend.md`，按产品选择章节：
 
 - `公共部分`：每个需求都检查；
 - `U课AI`：仅 U课AI 需求检查；
